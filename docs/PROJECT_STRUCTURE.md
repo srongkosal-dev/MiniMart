@@ -7,7 +7,7 @@ This guide explains the current project layout and points to the files used for 
 ```text
 D:\MiniMart\
 |-- README.md                 Setup, database safety, features, API, and test instructions
-|-- docs/                     Developer and architecture notes
+|-- docs/                     Developer guide and database ER diagram
 `-- backend/                  Laravel application and React/Vite frontend
     |-- app/                  Laravel models, controllers, middleware, and services
     |-- bootstrap/            Laravel application bootstrap and providers

@@ -5,6 +5,7 @@ MiniMart POS is a responsive point of sale and store management application for 
 ## Start here
 
 - [Project structure and development guide](docs/PROJECT_STRUCTURE.md) - where the main code lives and how a request moves through the app.
+- [Full database ER diagram](docs/ER_DIAGRAM.md) - all 12 application tables, columns, keys, and relationships.
 - [Setup and database safety](#setup) - install dependencies and start the app without resetting the existing database.
 - [API overview](#api-overview) - routes and access levels.
 - [Testing](#tests) - run the backend feature tests against the isolated test database.
@@ -101,21 +102,21 @@ Product prices are stored in USD. A KHR checkout converts prices using the excha
 
 All API routes use the same-origin web session and return JSON. Laravel provides the CSRF token on the main page and Axios sends it on writes.
 
-| Area | Routes | Access |
-|---|---|---|
-| Authentication | `POST /api/login`, `POST /api/logout`, `GET /api/me` | Public login; authenticated session for the rest |
-| Dashboard | `GET /api/dashboard` | Admin, manager |
-| Products and categories | `GET/POST/PUT/DELETE /api/products`, `/api/categories` | Read for signed-in users; writes for admin, manager |
-| Suppliers | `GET/POST/PUT/DELETE /api/suppliers` | Admin, manager |
-| Customers | `GET/POST/PUT/DELETE /api/customers` | Read for signed-in users; add also available to cashier |
-| Purchases | `GET/POST /api/purchases`, `GET /api/purchases/{id}` | Admin, manager |
-| Inventory | `GET /api/inventory`, `POST /api/inventory/adjustments` | Admin, manager |
-| POS and sales | `POST /api/sales`, `GET /api/sales`, `GET /api/sales/{id}`, `POST /api/sales/{id}/void` | Signed-in; cashiers see their own sales; void for admin, manager |
-| Dynamic KHQR | `POST /api/sales/khqr`, `POST /api/payments/{id}/verify`, `POST /api/payments/{id}/retry`, `POST /api/payments/{id}/cancel` | Signed-in cashier, manager, or admin; cashiers can manage their own sales |
-| Payment records | `GET /api/payments` | Admin, manager |
-| Reports | `GET /api/reports?type=sales&from=YYYY-MM-DD&to=YYYY-MM-DD` | Admin, manager |
-| Employees | `GET/POST/PUT/DELETE /api/employees`, `GET /api/employees/roles` | Admin |
-| Store details | `GET /api/store-info`, `GET /api/settings` | Signed-in; settings view for admin |
+| Area                    | Routes                                                                                                                      | Access                                                                    |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Authentication          | `POST /api/login`, `POST /api/logout`, `GET /api/me`                                                                        | Public login; authenticated session for the rest                          |
+| Dashboard               | `GET /api/dashboard`                                                                                                        | Admin, manager                                                            |
+| Products and categories | `GET/POST/PUT/DELETE /api/products`, `/api/categories`                                                                      | Read for signed-in users; writes for admin, manager                       |
+| Suppliers               | `GET/POST/PUT/DELETE /api/suppliers`                                                                                        | Admin, manager                                                            |
+| Customers               | `GET/POST/PUT/DELETE /api/customers`                                                                                        | Read for signed-in users; add also available to cashier                   |
+| Purchases               | `GET/POST /api/purchases`, `GET /api/purchases/{id}`                                                                        | Admin, manager                                                            |
+| Inventory               | `GET /api/inventory`, `POST /api/inventory/adjustments`                                                                     | Admin, manager                                                            |
+| POS and sales           | `POST /api/sales`, `GET /api/sales`, `GET /api/sales/{id}`, `POST /api/sales/{id}/void`                                     | Signed-in; cashiers see their own sales; void for admin, manager          |
+| Dynamic KHQR            | `POST /api/sales/khqr`, `POST /api/payments/{id}/verify`, `POST /api/payments/{id}/retry`, `POST /api/payments/{id}/cancel` | Signed-in cashier, manager, or admin; cashiers can manage their own sales |
+| Payment records         | `GET /api/payments`                                                                                                         | Admin, manager                                                            |
+| Reports                 | `GET /api/reports?type=sales&from=YYYY-MM-DD&to=YYYY-MM-DD`                                                                 | Admin, manager                                                            |
+| Employees               | `GET/POST/PUT/DELETE /api/employees`, `GET /api/employees/roles`                                                            | Admin                                                                     |
+| Store details           | `GET /api/store-info`, `GET /api/settings`                                                                                  | Signed-in; settings view for admin                                        |
 
 Checkout and purchase writes require an `Idempotency-Key` header. The app generates one for each request and reuses it for an unchanged retry. The file-backed key store suits a single-server XAMPP setup.
 
