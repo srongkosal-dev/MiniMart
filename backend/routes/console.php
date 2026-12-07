@@ -40,6 +40,29 @@ Artisan::command('minimart:create-admin', function () {
     return \Symfony\Component\Console\Command\Command::SUCCESS;
 })->purpose('Create the first MiniMart administrator without storing a plaintext password.');
 
+Artisan::command('minimart:reset-password {username=admin}', function (string $username) {
+    $user = User::where('username', $username)->first();
+    if (! $user) {
+        $this->error("No account with the username \"{$username}\" was found.");
+        $this->line('Usernames: '.User::orderBy('user_id')->pluck('username')->implode(', '));
+        return \Symfony\Component\Console\Command\Command::FAILURE;
+    }
+
+    $this->info("Resetting the password for {$user->full_name} (username: {$user->username}).");
+    $password = $this->secret('New password (at least 8 characters)');
+    if (strlen((string) $password) < 8 || $password !== $this->secret('Confirm new password')) {
+        $this->error('Passwords did not match or were shorter than 8 characters. The password was not changed.');
+        return \Symfony\Component\Console\Command\Command::FAILURE;
+    }
+
+    $user->password = $password; // hashed by the User model's cast
+    $user->status = 'active';
+    $user->save();
+
+    $this->info("Password changed. Sign in with the username \"{$user->username}\" and your new password.");
+    return \Symfony\Component\Console\Command\Command::SUCCESS;
+})->purpose('Choose a new password for an existing account (stored hashed).');
+
 Artisan::command('minimart:ensure-khqr-schema', function () {
     if (! Schema::hasTable('payments')) {
         $this->error('The existing payments table was not found. No database changes were made.');

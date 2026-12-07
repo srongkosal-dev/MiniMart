@@ -2,6 +2,16 @@
 
 MiniMart POS is a responsive point of sale and store management application for small grocery shops and mini-marts. It uses Laravel 12, React, Vite, Axios, and the existing MariaDB database.
 
+## One-click start
+
+After the first-time [setup](#setup), you don't need any terminal:
+
+- **`start-minimart.bat`**: double-click to start the XAMPP database (if it isn't already running), build the latest screens, start the app, and open http://localhost:8010 in your browser. If it's already running, it just opens the browser.
+- **`stop-minimart.bat`**: stops the app. It also shuts down the database if `start-minimart.bat` started it. A MySQL started from the XAMPP Control Panel is left running.
+- **`add-desktop-icon.bat`**: run once to put a **MiniMart POS** icon on the desktop.
+
+MiniMart runs on port 8010, so it can run alongside the Coffee Shop POS (ports 8000 and 4173). The launcher uses `C:\xampp\php\php.exe` with XAMPP's own `php.ini`, even if `PHPRC` points to another PHP setup.
+
 ## Start here
 
 - [Project structure and development guide](docs/PROJECT_STRUCTURE.md) - where the main code lives and how a request moves through the app.

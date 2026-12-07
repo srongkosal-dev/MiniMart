@@ -33,6 +33,31 @@ class PosApiTest extends TestCase
             ->assertJsonMissingPath('user.password');
     }
 
+    public function test_reset_password_command_lets_the_account_sign_in_with_the_new_password(): void
+    {
+        $user = $this->user('Admin');
+
+        $this->artisan('minimart:reset-password', ['username' => $user->username])
+            ->expectsQuestion('New password (at least 8 characters)', 'new-secret-123')
+            ->expectsQuestion('Confirm new password', 'new-secret-123')
+            ->assertSuccessful();
+
+        $this->postJson('/api/login', ['username' => $user->username, 'password' => 'demo-password'])->assertUnprocessable();
+        $this->postJson('/api/login', ['username' => $user->username, 'password' => 'new-secret-123'])->assertOk();
+    }
+
+    public function test_reset_password_command_keeps_the_old_password_when_confirmation_differs(): void
+    {
+        $user = $this->user('Admin');
+
+        $this->artisan('minimart:reset-password', ['username' => $user->username])
+            ->expectsQuestion('New password (at least 8 characters)', 'new-secret-123')
+            ->expectsQuestion('Confirm new password', 'something-else')
+            ->assertFailed();
+
+        $this->postJson('/api/login', ['username' => $user->username, 'password' => 'demo-password'])->assertOk();
+    }
+
     public function test_cashier_cannot_create_a_product(): void
     {
         $this->actingAs($this->user('Cashier'))
