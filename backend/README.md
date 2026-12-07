@@ -4,6 +4,8 @@ This folder contains the Laravel 12 application, same-origin JSON API, and React
 
 For the full setup guide, database safety rules, API access table, and feature list, start with the [project README](../README.md). For a file-by-file map and development workflow, see [Project structure](../docs/PROJECT_STRUCTURE.md).
 
+For all live MiniMart tables, columns, keys, and relationships, see the [database ER diagram](../docs/ER_DIAGRAM.md).
+
 ## Main folders
 
 | Path | Purpose |
